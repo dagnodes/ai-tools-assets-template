@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT-0
 # Checks every pull request and every push to develop and main with the
-# reusable workflow from dag-node/ai-tools-assets-tools at a pinned commit.
+# reusable workflow from dagnodes/ai-tools-assets-tools at a pinned commit.
 # The tools run from that commit, not from this tree. Its tests job runs
 # the tests each skill ships with its scripts, at Python 3.9 inside the
 # pinned EL9 image and at 3.12.
@@ -21,7 +21,7 @@ jobs:
   # `<repository> / tests (python 3.12)`, the contexts a ruleset on main
   # requires.
   ai-tools-assets-template:
-    uses: dag-node/ai-tools-assets-tools/.github/workflows/validate.yml@e94784e4390442112481ff1ae7274d0e16750a89 # v1.6.0
+    uses: dagnodes/ai-tools-assets-tools/.github/workflows/validate.yml@e94784e4390442112481ff1ae7274d0e16750a89 # v1.6.0
     with:
       # The sign-off check fails the job: CONTRIBUTING.md asks for a DCO
       # sign-off on every commit. A repository that does not ask for one
@@ -35,7 +35,7 @@ jobs:
   # a second run, so the job runs in the template's repository alone and
   # reports skipped in a copy.
   initialize:
-    if: github.repository == 'dag-node/ai-tools-assets-template'
+    if: github.repository == 'dagnodes/ai-tools-assets-template'
     runs-on: ubuntu-26.04
     # Bounded like the reusable workflow's jobs; the job does not receive
     # a secret.
@@ -55,7 +55,7 @@ jobs:
       - name: Read the tools commit the validate caller pins
         id: tools
         run: |
-          sha="$(sed -n 's|^ *uses: dag-node/ai-tools-assets-tools/\.github/workflows/validate\.yml@\([0-9a-f]\{40\}\) .*|\1|p' template/.github/workflows/validate.yml)"
+          sha="$(sed -n 's|^ *uses: dagnodes/ai-tools-assets-tools/\.github/workflows/validate\.yml@\([0-9a-f]\{40\}\) .*|\1|p' template/.github/workflows/validate.yml)"
           if ! [[ "$sha" =~ ^[0-9a-f]{40}$ ]]; then
             echo "template/.github/workflows/validate.yml does not hold one uses: line pinning a full commit of the validate workflow" >&2
             exit 1
@@ -65,7 +65,7 @@ jobs:
       - name: Check out the tools at that commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          repository: dag-node/ai-tools-assets-tools
+          repository: dagnodes/ai-tools-assets-tools
           ref: ${{ steps.tools.outputs.sha }}
           path: tools
           persist-credentials: false

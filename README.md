@@ -5,15 +5,15 @@ coding agents on ai-tools hosts.**
 
 A repository generated from this template, and initialized with
 `new-publisher`, passes the pull-request checks and the release check of
-[ai-tools-assets-tools](https://github.com/dag-node/ai-tools-assets-tools)
-under your own name. [ai-tools-assets](https://github.com/dag-node/ai-tools-assets)
+[ai-tools-assets-tools](https://github.com/dagnodes/ai-tools-assets-tools)
+under your own name. [ai-tools-assets](https://github.com/dagnodes/ai-tools-assets)
 is a publisher repository made the same way.
 
 ## Quick start
 
 ```bash
 git clone https://github.com/<owner>/<repo>
-git clone https://github.com/dag-node/ai-tools-assets-tools
+git clone https://github.com/dagnodes/ai-tools-assets-tools
 cd <repo>
 python3 ../ai-tools-assets-tools/tools/new-publisher --repository <owner>/<repo> --contact <email>
 ```
@@ -39,7 +39,7 @@ python3 ../ai-tools-assets-tools/tools/new-publisher --repository <owner>/<repo>
          `GPG_SIGNING_PASSPHRASE`, as [Release signing](#release-signing)
          states.
    - [ ] The **rulesets** the [release
-         page](https://github.com/dag-node/ai-tools-assets/blob/main/docs/development/release.md)
+         page](https://github.com/dagnodes/ai-tools-assets/blob/main/docs/development/release.md)
          of ai-tools-assets lists, with the required checks
          `<repo> / validate`, `<repo> / tests (python 3.9)` and
          `<repo> / tests (python 3.12)`.
