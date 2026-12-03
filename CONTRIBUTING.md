@@ -1,7 +1,7 @@
 # Contributing
 
 A set lives in `sets/<set>/` and follows the [asset
-format](https://github.com/dag-node/ai-tools-assets-tools/blob/main/format/FORMAT.md)
+format](https://github.com/dagnodes/ai-tools-assets-tools/blob/main/format/FORMAT.md)
 of ai-tools-assets-tools. Check a change before pushing, with the tools
 checked out beside this repository:
 
@@ -14,8 +14,8 @@ python3 ../ai-tools-assets-tools/tools/validate
 Branch off `develop` and open the pull request into `develop`; it is
 rebase-merged once `validate` is green. `main` receives releases, through
 a `Merge develop` pull request, as the [release
-page](https://github.com/dag-node/ai-tools-assets/blob/main/docs/development/release.md)
-of dag-node/ai-tools-assets states.
+page](https://github.com/dagnodes/ai-tools-assets/blob/main/docs/development/release.md)
+of dagnodes/ai-tools-assets states.
 
 ## Sign-off
 
