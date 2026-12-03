@@ -10,7 +10,7 @@
 
 version = 1
 SPDX-PackageName = "ai-tools-assets-template"
-SPDX-PackageDownloadLocation = "https://github.com/dag-node/ai-tools-assets-template"
+SPDX-PackageDownloadLocation = "https://github.com/dagnodes/ai-tools-assets-template"
 
 # The template: MIT-0, so a copy may drop or replace this notice.
 [[annotations]]
